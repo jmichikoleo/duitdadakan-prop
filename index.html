@@ -8,7 +8,7 @@
 <!-- Fictional prop for a short film. Not a real lender; collects and sends no data. -->
 <title>DuitDadakan</title>
 <style>
-:root{--pink:#ff1f8f;--yel:#ffe600;--grn:#00d26a;--red:#ff1744;--ink:#1a0033;--purple:#7c4dff}
+:root{--pink:#ff1f8f;--yel:#ffe600;--grn:#00d26a;--red:#ff1744;--ink:#1a0033;--purple:#7c4dff;--orange:#ff9100}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:"Arial Black","Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;background:#1a0033;color:var(--ink);overflow-x:hidden}
@@ -17,11 +17,13 @@ body{font-family:"Arial Black","Arial Rounded MT Bold","Helvetica Neue",Arial,sa
 .screen.on{display:flex}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px}
-.logo{font-size:24px;color:#fff;text-shadow:3px 3px 0 var(--ink);letter-spacing:-.5px;user-select:none;cursor:default}
+.logo{font-size:24px;color:#fff;text-shadow:3px 3px 0 var(--ink);letter-spacing:-.5px;user-select:none;-webkit-user-select:none;cursor:default}
 .logo b{color:var(--yel)}
+.hdr-right{display:flex;gap:6px;align-items:center}
 .lang{display:flex;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden;font-size:13px}
 .lang button{border:0;background:none;padding:6px 10px;font:inherit;color:var(--ink);cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--yel)}
+.gear{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;cursor:pointer;padding:0;color:var(--ink)}
 .marquee{background:var(--ink);color:var(--yel);white-space:nowrap;overflow:hidden;margin:0 -16px 14px;padding:8px 0;font-size:15px}
 .marquee span{display:inline-block;padding-left:100%;animation:mq 12s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
@@ -52,7 +54,7 @@ h1,h2,h3{margin:0}
 @keyframes bounce{50%{transform:translateY(-8px)}}
 /* forms */
 label{display:block;font-size:14px;margin:12px 0 6px}
-input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-serif;font-weight:700;font-size:18px;padding:14px;border:3px solid var(--ink);border-radius:14px;background:#fffbe0}
+input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;font-family:Arial,sans-serif;font-weight:700;font-size:18px;padding:14px;border:3px solid var(--ink);border-radius:14px;background:#fffbe0;color:var(--ink);min-height:56px;-webkit-appearance:none;appearance:none}
 .check{display:flex;gap:10px;align-items:flex-start;font-family:Arial,sans-serif;font-size:11px;margin:14px 0 18px;color:#444}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--pink)}
 /* loading */
@@ -67,8 +69,10 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 .debt{font-size:44px;color:var(--red);letter-spacing:-1px;line-height:1.1;margin:6px 0 4px;word-break:break-word}
 .debt.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.12)}}
-.row{display:flex;justify-content:space-between;font-size:15px;padding:10px 0;border-top:2px dashed #ccc}
-.row b{font-weight:900}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:10px 0;border-top:2px dashed #ccc}
+.row b{font-weight:900;text-align:right}
+.st-ok{color:var(--grn)}
+.st-soon{color:var(--orange)}
 .late{color:var(--red);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 .testi{display:flex;gap:10px;align-items:center;font-family:Arial,sans-serif;font-size:13px}
@@ -81,6 +85,18 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{flex:1 0 28%;border:3px solid var(--ink);background:var(--yel);border-radius:12px;padding:12px 4px;font:inherit;font-size:16px;cursor:pointer}
 .back{background:none;border:0;color:#fff;font:inherit;font-size:16px;text-shadow:2px 2px 0 var(--ink);padding:0 0 10px;cursor:pointer;align-self:flex-start}
+/* settings */
+.set-hint{font-family:Arial,sans-serif;font-size:12px;color:#666;margin-top:6px}
+.linkbtn{background:none;border:0;padding:6px 0 0;font:inherit;font-family:Arial,sans-serif;font-weight:700;font-size:13px;color:var(--pink);text-decoration:underline;cursor:pointer}
+.status-box{margin-top:16px;padding:14px;border-radius:14px;background:#f3f3f3;text-align:center;font-size:20px}
+.status-box small{display:block;font-family:Arial,sans-serif;font-size:12px;color:#666;margin-bottom:4px;font-weight:700}
+.set-lang{display:flex;gap:8px}
+.set-lang button{flex:1;border:3px solid var(--ink);background:#fff;border-radius:12px;padding:12px;font:inherit;font-size:15px;cursor:pointer}
+.set-lang button.on{background:var(--ink);color:var(--yel)}
+.logout{display:block;width:100%;margin-top:6px;background:none;border:3px solid #fff;color:#fff;border-radius:16px;padding:14px;font:inherit;font-size:16px;cursor:pointer;text-shadow:1px 1px 0 var(--ink)}
+.logout.armed{background:var(--red);border-color:var(--ink)}
+.saved{display:none;text-align:center;color:#fff;font-size:20px;text-shadow:2px 2px 0 var(--ink);margin-top:12px}
+.saved.on{display:block;animation:pop .3s}
 /* modal */
 .modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .modal.on{display:flex;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
@@ -91,6 +107,7 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 .mbox p{font-family:Arial,sans-serif;font-size:16px;margin:0 0 14px}
 .warn{background:var(--red);color:#fff;padding:14px;border-radius:12px;font-size:20px;margin-bottom:16px;visibility:hidden}
 .warn.on{visibility:visible;animation:blink .7s steps(2) infinite}
+.warn.gone{display:none}
 .big-btn.red{background:var(--red);color:#fff}
 .big-btn.blocked{background:#9e9e9e;color:#fff;box-shadow:0 8px 0 var(--ink);animation:none}
 .nope{display:none;margin-top:14px;background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:16px;padding:14px;text-align:center;font-size:20px;line-height:1.2}
@@ -110,17 +127,27 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--red);color:#fff;font-size:24px;padding:18px 24px;border-radius:16px;border:3px solid #fff;z-index:30;display:none;white-space:nowrap}
 .toast.on{display:block}
-/* reminder */
+/* after-borrow reminder: 5 levels of aggression */
 .remind{position:fixed;inset:0;z-index:15;display:none;align-items:flex-start;justify-content:center;padding:18px 16px;background:#0006}
 .remind.on{display:flex}
-.rcard{max-width:420px;width:100%;background:#fff;border:5px solid var(--ink);border-radius:22px;padding:18px;text-align:center;box-shadow:8px 8px 0 var(--ink);animation:drop .45s cubic-bezier(.2,1.5,.4,1);touch-action:none}
+.rcard{max-width:420px;width:100%;background:#fff;border:5px solid var(--ink);border-radius:22px;padding:18px;text-align:center;box-shadow:8px 8px 0 var(--ink);animation:drop .45s cubic-bezier(.2,1.5,.4,1);touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes drop{from{transform:translateY(-140%)}}
-.rtitle{font-size:20px;color:#555}
-.rmain{font-size:30px;line-height:1.1;margin:10px 0 12px;padding:14px 8px;border-radius:14px;background:var(--grn);color:var(--ink)}
+.rtitle{font-size:21px;color:#555}
+.rmain{font-size:26px;line-height:1.1;margin:10px 0 10px;padding:14px 8px;border-radius:14px;background:var(--grn);color:var(--ink)}
 .rmain b{font-size:44px;display:block}
-.rmain.warn2{background:#ff9100}
-.rmain.late2{background:var(--red);color:#fff;animation:blink 1s steps(2) infinite}
+.rsub{font-family:Arial,sans-serif;font-weight:700;font-size:15px;line-height:1.35;margin:0 0 10px}
 .rrow{display:flex;justify-content:space-between;font-size:16px;padding:8px 0;border-top:2px dashed #ccc}
+.rcard.l2 .rmain{background:var(--orange)}
+.rcard.l3,.rcard.l4{border-color:var(--red);box-shadow:8px 8px 0 var(--red)}
+.rcard.l3 .rtitle,.rcard.l4 .rtitle{color:var(--red)}
+.rcard.l3 .rmain,.rcard.l4 .rmain{background:var(--red);color:#fff}
+.rcard.l5{background:#120006;color:#fff;border-color:var(--red);box-shadow:0 0 50px var(--red)}
+.rcard.l5 .rtitle{color:var(--red)}
+.rcard.l5 .rmain{background:var(--red);color:#fff;animation:blink 1s steps(2) infinite}
+.rcard.l5 .rsub{color:var(--yel)}
+.rcard.l5 .rrow{border-color:#ffffff33}
+.rcard.l4 .rmain{animation:blink 1.2s steps(2) infinite}
+#r-ok.l1{background:var(--grn)}#r-ok.l2{background:var(--orange)}#r-ok.l3,#r-ok.l4,#r-ok.l5{background:var(--red);color:#fff}
 /* overdue notification */
 .notif{position:fixed;top:10px;left:50%;width:calc(100% - 20px);max-width:460px;transform:translate(-50%,-160%);z-index:18;display:flex;gap:12px;align-items:flex-start;background:rgba(250,250,250,.97);border-radius:20px;padding:12px 14px;box-shadow:0 10px 30px #0006;border-left:8px solid var(--red);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .notif.on{transform:translate(-50%,0)}
@@ -138,13 +165,13 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 #crew button{background:#333;color:#fff;border:1px solid #555;border-radius:8px;padding:9px 10px;font-size:13px;cursor:pointer}
 #crew button.on{background:#ff1f8f;border-color:#ff1f8f}
 #crew input{background:#222;color:#fff;border:1px solid #555;border-radius:8px;padding:9px;font-size:14px;width:150px}
-#crew .hint{color:#888;font-size:11px;margin-top:10px}
+#crew .hint{color:#888;font-size:11px;margin-top:10px;line-height:1.4}
 </style>
 </head>
 <body>
 <div id="app">
 
-  <!-- S#1: search page with pop-up ad -->
+  <!-- S#1 fallback: search page with pop-up ad (the main entry is now the "Cuan Harian" blog) -->
   <section class="screen" id="s-ad">
     <div class="fake-search">🔍 <span data-t="search"></span></div>
     <div class="fake-res"><i style="width:60%"></i><i></i><i style="width:80%"></i></div>
@@ -166,7 +193,7 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 
   <!-- S#2: register -->
   <section class="screen" id="s-register">
-    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="lang"></div></header>
+    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="hdr-right"></div></header>
     <div class="marquee"><span data-t="marquee"></span></div>
     <div class="card">
       <h2 data-t="reg_h" style="font-size:28px"></h2>
@@ -179,13 +206,11 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
     </div>
   </section>
 
-  <!-- loading / verifying -->
   <section class="screen" id="s-loading">
     <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div></header>
     <div class="center"><div class="spin"></div><h2 id="load-txt"></h2></div>
   </section>
 
-  <!-- success -->
   <section class="screen" id="s-success">
     <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div></header>
     <div class="center"><div class="yay">🎉</div><h2 data-t="success" style="font-size:40px"></h2><div id="succ-amt" style="font-size:34px;color:var(--yel);margin:10px 0"></div><div data-t="success_sub" style="font-size:18px"></div></div>
@@ -193,13 +218,14 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 
   <!-- dashboard -->
   <section class="screen" id="s-dash">
-    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="lang"></div></header>
+    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="hdr-right"></div></header>
     <div class="marquee"><span data-t="marquee"></span></div>
     <div class="hello"><span data-t="hi"></span>, <span id="d-name"></span>! 👋</div>
     <div class="card">
       <div class="debt-lbl" data-t="total"></div>
-      <div class="debt" id="d-debt">- Rp 0</div>
+      <div class="debt" id="d-debt">Rp 0</div>
       <div class="row"><span data-t="due"></span><b id="d-due">-</b></div>
+      <div class="row"><span data-t="status"></span><b id="d-status">-</b></div>
       <div class="row"><span data-t="limit"></span><b id="d-limit" style="color:var(--grn)"></b></div>
     </div>
     <button class="big-btn pulse" id="d-borrow"></button>
@@ -212,7 +238,7 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
 
   <!-- borrow -->
   <section class="screen" id="s-borrow">
-    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="lang"></div></header>
+    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="hdr-right"></div></header>
     <button class="back" data-go="dash" data-t="back"></button>
     <div class="card">
       <h2 data-t="b_h" style="font-size:26px"></h2>
@@ -227,15 +253,38 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
     <div class="fine" data-t="b_fine" style="color:#fff;text-shadow:1px 1px 0 #000"></div>
   </section>
 
+  <!-- settings (looks like a normal account-settings page) -->
+  <section class="screen" id="s-settings">
+    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div></header>
+    <button class="back" id="set-back" data-t="back"></button>
+    <div class="card">
+      <h2 data-t="set_h" style="font-size:26px"></h2>
+      <label data-t="set_today"></label>
+      <input type="date" id="set-today">
+      <button class="linkbtn" id="set-real" data-t="set_real"></button>
+      <label data-t="set_due" style="margin-top:16px"></label>
+      <input type="date" id="set-due">
+      <div class="set-hint" data-t="set_due_hint"></div>
+      <div class="status-box"><small data-t="status"></small><span id="set-status">-</span></div>
+    </div>
+    <button class="big-btn" id="set-save" data-t="set_save"></button>
+    <div class="saved" id="set-saved" data-t="set_saved"></div>
+    <div class="card" style="margin-top:22px">
+      <label data-t="set_lang" style="margin-top:0"></label>
+      <div class="set-lang"><button data-lang="id">Bahasa Indonesia</button><button data-lang="en">English</button></div>
+    </div>
+    <button class="logout" id="set-logout" data-t="set_logout"></button>
+  </section>
+
   <!-- locked (S#7) -->
   <section class="screen" id="s-locked">
-    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="lang"></div></header>
+    <header class="top"><div class="logo">💸 Duit<b>Dadakan</b></div><div class="hdr-right"></div></header>
     <div class="lockbox">
       <div style="font-size:56px">🔒</div>
       <h1 data-t="locked_h"></h1>
       <div data-t="locked_sub" style="font-family:Arial;font-size:15px"></div>
       <div class="debt" id="l-debt"></div>
-      <div class="late" style="font-size:20px"><span data-t="overdue"></span> <span id="l-days"></span> <span data-t="days"></span></div>
+      <div class="late" style="font-size:20px" id="l-late"></div>
       <div class="loc" data-t="loc"></div>
     </div>
     <div class="lockgrid">
@@ -247,20 +296,20 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
   </section>
 </div>
 
-<!-- limit reached modal (S#6) -->
+<!-- limit reached / cut-off modal -->
 <div class="modal" id="m-limit">
   <div class="mbox">
     <div class="ico">⛔</div>
     <h2 data-t="lim_h"></h2>
     <div class="cant" data-t="lim_cant"></div>
-    <p data-t="lim_p"></p>
+    <p id="lim-p"></p>
     <div class="warn" id="warn" data-t="lim_warn"></div>
     <button class="big-btn red" id="lim-ok" data-t="ok"></button>
   </div>
 </div>
 <div class="toast" id="toast" data-t="denied"></div>
 
-<!-- overdue notification banner (phone-notification style; swipe up/sideways or tap to dismiss) -->
+<!-- overdue notification banner -->
 <div class="notif" id="notif">
   <div class="n-ico">💸</div>
   <div class="n-body">
@@ -270,14 +319,15 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
   </div>
 </div>
 
-<!-- due-date reminder (after each confirm; swipe or tap OK to dismiss) -->
+<!-- after-borrow reminder -->
 <div class="remind" id="remind">
   <div class="rcard" id="rcard">
-    <div class="rtitle">⏰ <span data-t="r_title"></span></div>
+    <div class="rtitle" id="r-title"></div>
     <div class="rmain" id="r-main"></div>
+    <div class="rsub" id="r-sub"></div>
     <div class="rrow"><span data-t="due"></span><b id="r-date"></b></div>
     <div class="rrow"><span data-t="r_total"></span><b id="r-total"></b></div>
-    <button class="big-btn" id="r-ok" data-t="r_ok" style="font-size:20px;padding:14px;margin-top:12px"></button>
+    <button class="big-btn" id="r-ok" style="font-size:20px;padding:14px;margin-top:12px"></button>
   </div>
 </div>
 
@@ -290,36 +340,25 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-family:Arial,sans-
     <button data-jump="register">S2 Register</button>
     <button data-jump="dash">Dashboard</button>
     <button data-jump="borrow">Borrow</button>
-    <button data-jump="limit">S6 Limit pop-up</button>
+    <button data-jump="settings">⚙ Date settings</button>
     <button data-jump="locked">S7 Locked</button>
+  </div>
+  <h4>Preview pop-ups (uses the current dates)</h4>
+  <div class="g">
+    <button id="p-remind">After-borrow reminder</button>
+    <button id="p-notif">Overdue notification</button>
+    <button id="p-limit">Cut-off pop-up</button>
   </div>
   <h4>Debt shown</h4>
   <div class="g">
     <input id="c-debt" inputmode="numeric" placeholder="e.g. 50000000"><button id="c-set">Set</button>
     <button data-add="500000">+500K</button><button data-add="650000">+650K</button><button data-add="1200000">+1.2M</button><button data-add="23000000">+23M</button><button data-add="50000000">+50M</button>
   </div>
-  <h4>Story state</h4>
-  <div class="g">
-    <button id="t-overdue">Overdue (late 7 days)</button>
-    <button id="t-limit">Next CONFIRM = limit reached</button>
-    <button id="t-blocked">Blocked (can't borrow)</button>
-  </div>
-  <h4>Show due-date reminder</h4>
-  <div class="g">
-    <button data-rem="7">7 days left</button><button data-rem="3">3 days left</button><button data-rem="1">1 day left</button>
-    <button data-rem="0">Due today</button><button data-rem="-3">3 days late</button><button data-rem="-7">7 days late</button>
-  </div>
-  <h4>Overdue notification (also sets the app to overdue)</h4>
-  <div class="g">
-    <button data-late="1">1 day late</button><button data-late="3">3 days late</button><button data-late="7">7 days late</button><button data-late="14">14 days late</button>
-  </div>
-  <h4>Borrowing limit (auto-blocks when debt would go over)</h4>
-  <div class="g"><input id="c-limit" inputmode="numeric"><button id="c-setlimit">Set limit</button></div>
-  <h4>Language</h4>
-  <div class="g"><button data-lang="id">Bahasa Indonesia</button><button data-lang="en">English</button></div>
+  <h4>Borrowing limit</h4>
+  <div class="g"><input id="c-limit" inputmode="numeric"><button id="c-setlimit">Set limit</button><button id="t-blocked">Force blocked</button></div>
   <h4>Takes</h4>
   <div class="g"><button id="c-reset" style="background:#a00">↺ Reset everything (for a new take)</button></div>
-  <div class="hint">Open this panel: tap the logo 3× quickly (or press ` on a keyboard). Settings are remembered on this device.<br>Reset needs two taps (tap, then tap again within 3 s). Backup: open the link with <b>?reset</b> at the end.</div>
+  <div class="hint">Open this panel: tap the logo 3× quickly (or press ` on a keyboard).<br>Dates: use the ⚙ button next to ID/EN.<br>Reset needs two taps. Backup: open the link with <b>?reset</b> at the end. Reset keeps your date settings.</div>
 </div>
 
 <script>
@@ -328,87 +367,214 @@ id:{search:"pinjol cepat cair tanpa ribet",ad_tag:"Iklan",ad_burst:"BUNGA<br>0%*
 marquee:"🔥 PROMO GILA! Bunga cuma 0,1%/hari* 🔥 Pinjam lagi langsung cair! 🔥 Tanpa ribet! 🔥 ",
 reg_h:"Daftar Sekarang!",reg_sub:"Cuma 1 menit, langsung cair 💸",f_name:"Nama lengkap",f_phone:"Nomor HP",f_nik:"NIK (No. KTP)",f_agree:"Saya setuju dengan Syarat & Ketentuan, dan mengizinkan DuitDadakan mengakses kontak, galeri & lokasi saya.",reg_btn:"DAFTAR & CAIRKAN 🚀",
 verifying:"Memverifikasi data...",approved:"DISETUJUI! ✅",processing:"Memproses pencairan...",
-hi:"Hai",total:"Total utang kamu",due:"Jatuh tempo",limit:"Limit tersedia",borrow_first:"PINJAM SEKARANG 💸",borrow_again:"PINJAM LAGI 💸",
+hi:"Hai",total:"Total utang kamu",due:"Jatuh tempo",status:"Status tagihan",limit:"Limit tersedia",borrow_first:"PINJAM SEKARANG 💸",borrow_again:"PINJAM LAGI 💸",
 testi1:"\"Cair cepet bgt, ga sampe 5 menit!!\" — Rina, Bekasi",testi2:"\"Gampang banget, cuma pake KTP\" — Dimas, Medan",
 back:"← Kembali",b_h:"Mau pinjam berapa?",tenor:"Tenor",days7:"7 hari",interest:"Bunga",confirm:"KONFIRMASI ✅",
 b_fine:"*Biaya layanan 30% dipotong di muka. Denda 5%/hari keterlambatan. Data kamu dapat dibagikan ke pihak ketiga untuk keperluan penagihan.",
-success:"DANA CAIR!",success_sub:"sudah masuk ke rekening kamu",overdue:"TERLAMBAT",days:"HARI",
-lim_h:"BATAS PINJAMAN TERCAPAI",lim_cant:"KAMU TIDAK BISA MEMINJAM LAGI",lim_p:"Tagihan kamu sudah lewat jatuh tempo 7 hari. Pengajuan pinjaman baru DITOLAK.",lim_warn:"TIM KAMI SEDANG MENUJU KE LOKASI KAMU.",ok:"OK",
+success:"DANA CAIR!",success_sub:"sudah masuk ke rekening kamu",
+d_left:"{d} hari lagi",d_today:"HARI INI!",d_late:"TERLAMBAT {d} HARI",d_none:"Belum ada tagihan",
+nope:"🚫 KAMU SUDAH TIDAK BISA MEMINJAM LAGI",limit_btn:"🚫 LIMIT HABIS",
+lim_h:"BATAS PINJAMAN TERCAPAI",lim_cant:"KAMU TIDAK BISA MEMINJAM LAGI",lim_p_late:"Tagihan kamu sudah lewat jatuh tempo {d} hari. Pengajuan pinjaman baru DITOLAK.",lim_p_amt:"Limit pinjaman kamu sudah habis. Pengajuan pinjaman baru DITOLAK.",lim_warn:"TIM KAMI SEDANG MENUJU KE LOKASI KAMU.",ok:"OK",
+r_total:"Total tagihan",
+r1_t:"⏰ Pengingat Pembayaran",r1_m:"Jatuh tempo dalam<b>{d} HARI</b>",r1_s:"Bayar tepat waktu ya Kak! 😊",r1_b:"OKE 👍",
+r2_t:"⚠️ Segera Bayar!",r2_m:"Jatuh tempo<b>{d} HARI LAGI</b>",r2_s:"Siapkan pembayaran sekarang. Keterlambatan dikenakan denda 5%/hari.",r2_b:"MENGERTI",
+r3_t:"🚨 JATUH TEMPO",r3_m:"<b>HARI INI!</b>",r3_s:"Bayar sebelum pukul 23.59 atau denda langsung berlaku.",r3_b:"MENGERTI",
+r4_t:"🚨 KAMU TERLAMBAT",r4_m:"TERLAMBAT<b>{d} HARI</b>",r4_s:"Denda 5%/hari terus berjalan. Bayar SEKARANG juga.",r4_b:"SAYA AKAN BAYAR",
+r5_t:"⛔ PERINGATAN TERAKHIR",r5_m:"TERLAMBAT<b>{d} HARI</b>",r5_s:"Bayar sekarang atau akan ada KONSEKUENSI. Kami punya semua kontak kamu.",r5_b:"SAYA AKAN BAYAR",
 n_now:"sekarang",n_t1:"⚠️ TAGIHAN TERLAMBAT {d} HARI",n_b1:"Kamu belum membayar tagihan {amt}. Denda 5%/hari mulai berjalan. Segera bayar!",
 n_t2:"🚨 TERLAMBAT {d} HARI",n_b2:"Ini peringatan terakhir. Bayar {amt} SEKARANG atau akan ada KONSEKUENSI.",
-n_t3:"🔴 TERLAMBAT {d} HARI",n_b3:"Kamu sudah mengabaikan kami. Kami sudah menghubungi kontak kamu. Kami tahu di mana kamu tinggal.",
-r_title:"Pengingat Pembayaran",r_total:"Total tagihan",r_ok:"OKE, MENGERTI",r_in:"Jatuh tempo dalam",r_today:"JATUH TEMPO",r_today2:"HARI INI!",r_late:"TERLAMBAT",r_days:"HARI",
-nope:"🚫 KAMU SUDAH TIDAK BISA MEMINJAM LAGI",limit_btn:"🚫 LIMIT HABIS",
-locked_h:"AKUN DIBEKUKAN",locked_sub:"Segera lunasi seluruh tagihan kamu.",loc:"📍 Lokasi kamu sudah terdeteksi",btn_pay:"BAYAR SEKARANG",btn_extend:"PERPANJANG",btn_borrow:"PINJAM",btn_cs:"HUBUNGI CS",denied:"⛔ AKSES DITOLAK",late_lbl:"TERLAMBAT 7 HARI"},
+n_t3:"🔴 TERLAMBAT {d} HARI",n_b3:"Kamu sudah mengabaikan kami. Kamu tidak bisa meminjam lagi. Tim kami akan datang mencari kamu.",
+set_h:"⚙️ Pengaturan Akun",set_today:"Tanggal hari ini",set_real:"Pakai tanggal asli",set_due:"Tanggal jatuh tempo",set_due_hint:"Kosongkan agar otomatis 7 hari setelah pinjaman pertama.",set_save:"SIMPAN",set_saved:"✓ Tersimpan",set_lang:"Bahasa",set_logout:"Keluar dari akun",set_logout2:"⚠️ Ketuk lagi untuk keluar",
+locked_h:"AKUN DIBEKUKAN",locked_sub:"Segera lunasi seluruh tagihan kamu.",loc:"📍 Lokasi kamu sudah terdeteksi",btn_pay:"BAYAR SEKARANG",btn_extend:"PERPANJANG",btn_borrow:"PINJAM",btn_cs:"HUBUNGI CS",denied:"⛔ AKSES DITOLAK"},
 en:{search:"fast cash loan online no hassle",ad_tag:"Ad",ad_burst:"0%<br>INTEREST*",ad_h:"NEED CASH<br>RIGHT NOW?",ad_sub:"Money in 5 MINUTES, no collateral!",ad_pts:"<li>✅ No credit check</li><li>✅ Just your ID card</li><li>✅ 100% GUARANTEED APPROVAL</li>",ad_cta:"CLICK HERE!! 👆",ad_fine:"*T&C apply. Promo rate valid for the first day only.",
 marquee:"🔥 CRAZY PROMO! Interest only 0.1%/day* 🔥 Borrow again, instant cash! 🔥 No hassle! 🔥 ",
 reg_h:"Sign Up Now!",reg_sub:"Just 1 minute, instant cash 💸",f_name:"Full name",f_phone:"Phone number",f_nik:"ID number (KTP)",f_agree:"I agree to the Terms & Conditions and allow DuitDadakan to access my contacts, gallery & location.",reg_btn:"SIGN UP & GET CASH 🚀",
 verifying:"Verifying your data...",approved:"APPROVED! ✅",processing:"Processing your loan...",
-hi:"Hi",total:"Your total debt",due:"Due date",limit:"Available limit",borrow_first:"BORROW NOW 💸",borrow_again:"BORROW AGAIN 💸",
+hi:"Hi",total:"Your total debt",due:"Due date",status:"Bill status",limit:"Available limit",borrow_first:"BORROW NOW 💸",borrow_again:"BORROW AGAIN 💸",
 testi1:"\"Got the money in under 5 minutes!!\" — Rina, Bekasi",testi2:"\"Super easy, only needed my ID\" — Dimas, Medan",
 back:"← Back",b_h:"How much do you need?",tenor:"Term",days7:"7 days",interest:"Interest",confirm:"CONFIRM ✅",
 b_fine:"*30% service fee deducted upfront. 5%/day late penalty. Your data may be shared with third parties for collection purposes.",
-success:"MONEY SENT!",success_sub:"is now in your account",overdue:"OVERDUE",days:"DAYS",
-lim_h:"BORROWING LIMIT REACHED",lim_cant:"YOU CANNOT BORROW ANYMORE",lim_p:"Your payment is 7 days overdue. New loan requests are DENIED.",lim_warn:"OUR TEAM IS ON THE WAY TO YOUR LOCATION.",ok:"OK",
+success:"MONEY SENT!",success_sub:"is now in your account",
+d_left:"{d} days left",d_today:"DUE TODAY!",d_late:"{d} DAYS OVERDUE",d_none:"No bill yet",
+nope:"🚫 YOU ARE NO LONGER ALLOWED TO BORROW",limit_btn:"🚫 LIMIT REACHED",
+lim_h:"BORROWING LIMIT REACHED",lim_cant:"YOU CANNOT BORROW ANYMORE",lim_p_late:"Your payment is {d} days overdue. New loan requests are DENIED.",lim_p_amt:"Your borrowing limit is used up. New loan requests are DENIED.",lim_warn:"OUR TEAM IS ON THE WAY TO YOUR LOCATION.",ok:"OK",
+r_total:"Amount due",
+r1_t:"⏰ Payment Reminder",r1_m:"Due in<b>{d} DAYS</b>",r1_s:"Please pay on time! 😊",r1_b:"OK 👍",
+r2_t:"⚠️ Pay Soon!",r2_m:"Due in<b>{d} DAYS</b>",r2_s:"Get your payment ready now. Late payments are charged 5%/day.",r2_b:"GOT IT",
+r3_t:"🚨 PAYMENT DUE",r3_m:"<b>TODAY!</b>",r3_s:"Pay before 23:59 or penalties apply immediately.",r3_b:"GOT IT",
+r4_t:"🚨 YOU ARE LATE",r4_m:"OVERDUE BY<b>{d} DAYS</b>",r4_s:"The 5%/day penalty keeps growing. Pay RIGHT NOW.",r4_b:"I WILL PAY",
+r5_t:"⛔ FINAL WARNING",r5_m:"OVERDUE BY<b>{d} DAYS</b>",r5_s:"Pay now or there will be CONSEQUENCES. We have all your contacts.",r5_b:"I WILL PAY",
 n_now:"now",n_t1:"⚠️ PAYMENT {d} DAYS OVERDUE",n_b1:"You haven't paid your {amt} bill. A 5%/day penalty has started. Pay now!",
 n_t2:"🚨 {d} DAYS OVERDUE",n_b2:"This is your final warning. Pay {amt} NOW or there will be CONSEQUENCES.",
-n_t3:"🔴 {d} DAYS OVERDUE",n_b3:"You've been ignoring us. We have contacted your contacts. We know where you live.",
-r_title:"Payment Reminder",r_total:"Amount due",r_ok:"OK, GOT IT",r_in:"Due in",r_today:"DUE",r_today2:"TODAY!",r_late:"OVERDUE BY",r_days:"DAYS",
-nope:"🚫 YOU ARE NO LONGER ALLOWED TO BORROW",limit_btn:"🚫 LIMIT REACHED",
-locked_h:"ACCOUNT FROZEN",locked_sub:"Pay off your full balance immediately.",loc:"📍 Your location has been detected",btn_pay:"PAY NOW",btn_extend:"EXTEND",btn_borrow:"BORROW",btn_cs:"CONTACT SUPPORT",denied:"⛔ ACCESS DENIED",late_lbl:"7 DAYS OVERDUE"}
+n_t3:"🔴 {d} DAYS OVERDUE",n_b3:"You've ignored us. You can no longer borrow. Our team is coming to find you.",
+set_h:"⚙️ Account Settings",set_today:"Today's date",set_real:"Use the real date",set_due:"Due date",set_due_hint:"Leave empty to set it automatically 7 days after the first loan.",set_save:"SAVE",set_saved:"✓ Saved",set_lang:"Language",set_logout:"Log out",set_logout2:"⚠️ Tap again to log out",
+locked_h:"ACCOUNT FROZEN",locked_sub:"Pay off your full balance immediately.",loc:"📍 Your location has been detected",btn_pay:"PAY NOW",btn_extend:"EXTEND",btn_borrow:"BORROW",btn_cs:"CONTACT SUPPORT",denied:"⛔ ACCESS DENIED"}
 };
 const CHIPS=[500000,1000000,5000000,25000000,50000000,100000000];
-const LIMIT=150000000;
-const DEF={lang:"id",name:"",debt:0,borrows:0,overdue:false,limitMode:false,blocked:false,limit:150000000,lateDays:7,screen:"ad",dueTs:0};
+const CUTOFF=7; // days past the deadline when borrowing stops
+const DEF={lang:"id",name:"",debt:0,borrows:0,blocked:false,limit:150000000,screen:"ad",today:"",due:"",dueCustom:false};
 let S=Object.assign({},DEF);
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("dd-state")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("dd-state",JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const t=k=>T[S.lang][k];
+const tf=(k,d)=>t(k).replace("{d}",d).replace("{amt}",rp(S.debt));
 const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
 const short=n=>S.lang==="id"?(n>=1e6?(n/1e6)+"jt":(n/1e3)+"rb"):(n>=1e6?(n/1e6)+"M":(n/1e3)+"K");
-const fmtDate=ts=>new Date(ts).toLocaleDateString(S.lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",year:"numeric"});
-const DAY=864e5;
+
+/* ---- dates (all as YYYY-MM-DD strings) ---- */
+const DAY=864e5,pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const ymd=s=>s.split("-").map(Number);
+const utc=s=>{const[y,m,d]=ymd(s);return Date.UTC(y,m-1,d)};
+const addDays=(s,n)=>{const[y,m,d]=ymd(s);return iso(new Date(y,m-1,d+n))};
+const diffDays=(a,b)=>Math.round((utc(b)-utc(a))/DAY);
+const realToday=()=>iso(new Date());
+const todayISO=()=>S.today||realToday();
+const fmtDate=s=>{if(!s)return"-";const[y,m,d]=ymd(s);return new Date(y,m-1,d).toLocaleDateString(S.lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const daysLeftFor=(today,due)=>due?diffDays(today,due):null;
+const daysLeft=()=>daysLeftFor(todayISO(),S.due);
+const lateDays=()=>{const d=daysLeft();return d!==null&&d<0?-d:0};
+const cutOff=()=>lateDays()>=CUTOFF;
+const blockedNow=()=>S.blocked||cutOff();
+function statusOf(dl){
+  if(dl===null)return{txt:t("d_none"),cls:""};
+  if(dl>3)return{txt:tf("d_left",dl),cls:"st-ok"};
+  if(dl>0)return{txt:tf("d_left",dl),cls:"st-soon"};
+  if(dl===0)return{txt:t("d_today"),cls:"late"};
+  return{txt:tf("d_late",-dl),cls:"late"};
+}
 
 function render(){
   document.documentElement.lang=S.lang;
   $$("[data-t]").forEach(el=>el.innerHTML=t(el.dataset.t));
-  $$(".lang").forEach(el=>el.innerHTML=`<button data-lang="id" class="${S.lang==="id"?"on":""}">ID</button><button data-lang="en" class="${S.lang==="en"?"on":""}">EN</button>`);
+  $$(".hdr-right").forEach(el=>el.innerHTML=
+    `<div class="lang"><button data-lang="id" class="${S.lang==="id"?"on":""}">ID</button><button data-lang="en" class="${S.lang==="en"?"on":""}">EN</button></div>`+
+    `<button class="gear" data-settings aria-label="settings">⚙︎</button>`);
+  $$(".set-lang [data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===S.lang));
   $("#chips").innerHTML=CHIPS.map(c=>`<button data-chip="${c}">${short(c)}</button>`).join("");
   $("#d-name").textContent=S.name||(S.lang==="id"?"Kak":"there");
-  const db=$("#d-borrow");
-  db.textContent=S.blocked?t("limit_btn"):(S.borrows?t("borrow_again"):t("borrow_first"));
-  db.classList.toggle("blocked",S.blocked);db.classList.toggle("pulse",!S.blocked);
-  $("#d-nope").classList.toggle("on",S.blocked);
-  $("#b-nope").classList.toggle("on",S.blocked);
-  $("#confirm").classList.toggle("blocked",S.blocked);$("#confirm").classList.toggle("pulse",!S.blocked);
-  $("#d-limit").textContent=rp(S.blocked?0:Math.max(S.limit-S.debt,0));
-  $("#d-limit").style.color=S.blocked||S.debt>=S.limit?"var(--red)":"var(--grn)";
-  $("#c-limit").placeholder="now "+S.limit.toLocaleString("id-ID");
-  const dd=$("#d-due");
-  if(S.overdue){dd.textContent=`${t("overdue")} ${S.lateDays} ${t("days")}`;dd.className="late"}
-  else{dd.textContent=S.borrows?fmtDate(S.dueTs):"-";dd.className=""}
-  $("#b-due").textContent=fmtDate(Date.now()+7*DAY);
+  const bl=blockedNow(),db=$("#d-borrow");
+  db.textContent=bl?t("limit_btn"):(S.borrows?t("borrow_again"):t("borrow_first"));
+  db.classList.toggle("blocked",bl);db.classList.toggle("pulse",!bl);
+  $("#d-nope").classList.toggle("on",bl);$("#b-nope").classList.toggle("on",bl);
+  $("#confirm").classList.toggle("blocked",bl);$("#confirm").classList.toggle("pulse",!bl);
+  $("#d-limit").textContent=rp(bl?0:Math.max(S.limit-S.debt,0));
+  $("#d-limit").style.color=bl||S.debt>=S.limit?"var(--red)":"var(--grn)";
+  $("#d-due").textContent=fmtDate(S.due);
+  const st=statusOf(daysLeft());$("#d-status").textContent=st.txt;$("#d-status").className=st.cls;
+  $("#b-due").textContent=fmtDate(S.due||addDays(todayISO(),7));
   $("#l-debt").textContent="- "+rp(S.debt);
-  $("#l-days").textContent=S.lateDays;
-  setDebt(S.debt,false);
-  $("#t-overdue").classList.toggle("on",S.overdue);
-  $("#t-limit").classList.toggle("on",S.limitMode);
+  $("#l-late").textContent=tf("d_late",Math.max(lateDays(),CUTOFF));
+  $("#c-limit").placeholder="now "+S.limit.toLocaleString("id-ID");
   $("#t-blocked").classList.toggle("on",S.blocked);
-  $$("#crew [data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===S.lang));
+  setDebt(S.debt,false);
 }
-let notifT;
+let notifT,skipNotif=false,prevScreen="dash";
 function show(id){
+  if(id==="settings"&&S.screen!=="settings")prevScreen=S.screen==="loading"||S.screen==="success"?"dash":S.screen;
   S.screen=id;save();
   $$(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
   window.scrollTo(0,0);
-  // opening the app while overdue → the overdue notification drops in
+  if(id==="settings")openSettings();
   clearTimeout(notifT);
-  if(id==="dash"&&S.overdue)notifT=setTimeout(()=>{if(S.screen==="dash")showOverdue(S.lateDays)},1500);
+  if(id==="dash"&&lateDays()>0&&!skipNotif)notifT=setTimeout(()=>{if(S.screen==="dash")showOverdue()},1500);
+  skipNotif=false;
 }
-function showOverdue(d){
-  const lvl=d>=7?3:d>=3?2:1,fill=s=>t(s).replace("{d}",d).replace("{amt}",rp(S.debt));
-  $("#n-title").textContent=fill("n_t"+lvl);$("#n-text").textContent=fill("n_b"+lvl);
+let shownDebt=0;
+function setDebt(v,animate){
+  const el=$("#d-debt");
+  if(!animate){shownDebt=v;el.textContent=(v?"- ":"")+rp(v);return}
+  const from=shownDebt,t0=performance.now(),dur=1400;
+  (function step(now){
+    const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent="- "+rp(from+(v-from)*e);
+    if(p<1)requestAnimationFrame(step);else{shownDebt=v;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+  })(t0);
+}
+function parseAmt(){return parseInt(($("#amt").value||"0").replace(/\D/g,""))||0}
+function shakeApp(){const a=$("#app");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake")}
+
+/* ---- navigation ---- */
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go){show(go.dataset.go);return}
+  const lg=e.target.closest("[data-lang]");if(lg){S.lang=lg.dataset.lang;save();render();if(S.screen==="settings")updateSetStatus();return}
+  if(e.target.closest("[data-settings]")){show("settings");return}
+  const ch=e.target.closest("[data-chip]");if(ch){$("#amt").value=(+ch.dataset.chip).toLocaleString("id-ID");return}
+  if(e.target.closest("[data-deny]"))deny();
+});
+$("#reg-btn").onclick=()=>{
+  S.name=$("#f-name").value.trim().split(" ")[0];save();
+  $("#load-txt").textContent=t("verifying");show("loading");
+  setTimeout(()=>{$("#load-txt").textContent=t("approved")},1400);
+  setTimeout(()=>{render();show("dash")},2300);
+};
+$("#amt").addEventListener("input",e=>{const n=parseAmt();e.target.value=n?n.toLocaleString("id-ID"):""});
+$("#d-borrow").onclick=()=>{if(blockedNow()){openLimit("late");return}show("borrow")};
+$("#confirm").onclick=()=>{
+  const a=parseAmt();if(!a)return;
+  if(blockedNow()){openLimit("late");return}
+  if(S.debt+a>S.limit){openLimit("amt");return}
+  const before=S.debt;
+  $("#load-txt").textContent=t("processing");show("loading");
+  setTimeout(()=>{
+    $("#succ-amt").textContent=rp(a);show("success");
+    setTimeout(()=>{
+      S.debt=before+a;S.borrows++;
+      if(!S.due)S.due=addDays(todayISO(),7); // first loan starts the 7-day clock
+      save();shownDebt=before;render();$("#d-debt").textContent=before?"- "+rp(before):rp(0);
+      skipNotif=true;show("dash");setTimeout(()=>setDebt(S.debt,true),350);
+      setTimeout(showReminder,2200);
+    },1800);
+  },1500);
+};
+
+/* ---- cut-off / limit pop-up ---- */
+function openLimit(mode){
+  const late=mode==="late";
+  $("#lim-p").textContent=late?tf("lim_p_late",Math.max(lateDays(),CUTOFF)):t("lim_p_amt");
+  const w=$("#warn");w.classList.remove("on");w.classList.toggle("gone",!late);
+  $("#m-limit").classList.add("on");
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+  if(late)setTimeout(()=>{w.classList.add("on");if(navigator.vibrate)navigator.vibrate(500)},1600);
+}
+$("#lim-ok").onclick=()=>{$("#m-limit").classList.remove("on");render();shakeApp()};
+
+/* ---- after-borrow reminder: gets more aggressive as the deadline nears ---- */
+function showReminder(){
+  const dl=daysLeft();if(dl===null)return;
+  const lvl=dl>=4?1:dl>=1?2:dl===0?3:dl>=-2?4:5,d=Math.abs(dl);
+  $("#rcard").className="rcard l"+lvl;
+  $("#r-title").textContent=t("r"+lvl+"_t");
+  $("#r-main").innerHTML=tf("r"+lvl+"_m",d);
+  $("#r-sub").textContent=t("r"+lvl+"_s");
+  $("#r-ok").textContent=t("r"+lvl+"_b");$("#r-ok").className="big-btn l"+lvl;
+  $("#r-date").textContent=fmtDate(S.due);
+  $("#r-total").textContent=rp(S.debt);
+  const c=$("#rcard");c.style.transform="";c.style.opacity="";
+  const r=$("#remind");r.classList.remove("on");void r.offsetWidth;r.classList.add("on");
+  if(lvl>=4)setTimeout(shakeApp,450);
+  if(navigator.vibrate)navigator.vibrate(lvl>=3?[300,100,300]:120);
+}
+function hideReminder(dx,dy){
+  const c=$("#rcard");c.style.transition="transform .25s,opacity .25s";
+  c.style.transform=`translate(${dx}px,${dy}px)`;c.style.opacity="0";
+  setTimeout(()=>{$("#remind").classList.remove("on");c.style.transition=""},250);
+}
+$("#r-ok").onclick=()=>hideReminder(0,-400);
+(function(){
+  const c=$("#rcard");let sx=0,sy=0,drag=false;
+  c.addEventListener("pointerdown",e=>{if(e.target.id==="r-ok")return;drag=true;sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId)});
+  c.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx,dy=Math.min(e.clientY-sy,0);c.style.transform=`translate(${dx}px,${dy}px)`});
+  c.addEventListener("pointerup",e=>{if(!drag)return;drag=false;const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>70)hideReminder(dx>0?500:-500,0);else if(dy<-50)hideReminder(0,-400);else c.style.transform=""});
+})();
+
+/* ---- overdue notification (when opening the app while late) ---- */
+function showOverdue(force){
+  const d=force||lateDays();if(!d)return;
+  const lvl=d>=CUTOFF?3:d>=3?2:1;
+  $("#n-title").textContent=tf("n_t"+lvl,d);$("#n-text").textContent=tf("n_b"+lvl,d);
   const n=$("#notif");n.style.transform="";n.style.opacity="";
   n.classList.remove("on");void n.offsetWidth;n.classList.add("on");
   if(navigator.vibrate)navigator.vibrate([250,120,250]);
@@ -424,142 +590,93 @@ function hideNotif(dx){
   n.addEventListener("pointerup",e=>{if(!drag)return;drag=false;n.style.transition="";const dx=e.clientX-sx,dy=e.clientY-sy;
     if(Math.abs(dx)>70)hideNotif(dx>0?500:-500);else if(dy<-30||!moved)hideNotif(0);else n.style.transform=""});
 })();
-let shownDebt=0;
-function setDebt(v,animate){
-  const el=$("#d-debt");
-  if(!animate){shownDebt=v;el.textContent=(v?"- ":"")+rp(v);return}
-  const from=shownDebt,t0=performance.now(),dur=1400;
-  (function step(now){
-    const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);
-    el.textContent="- "+rp(from+(v-from)*e);
-    if(p<1)requestAnimationFrame(step);else{shownDebt=v;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
-  })(t0);
-}
-function loading(key,ms,next){
-  $("#load-txt").textContent=t(key);show("loading");
-  setTimeout(next,ms);
-}
-function parseAmt(){return parseInt(($("#amt").value||"0").replace(/\D/g,""))||0}
 
-/* navigation */
-document.addEventListener("click",e=>{
-  const go=e.target.closest("[data-go]");if(go){show(go.dataset.go);return}
-  const lg=e.target.closest("[data-lang]");if(lg){S.lang=lg.dataset.lang;save();render();return}
-  const ch=e.target.closest("[data-chip]");if(ch){$("#amt").value=(+ch.dataset.chip).toLocaleString("id-ID");return}
-  if(e.target.closest("[data-deny]"))deny();
-});
-$("#reg-btn").onclick=()=>{
-  S.name=$("#f-name").value.trim().split(" ")[0];save();
-  $("#load-txt").textContent=t("verifying");show("loading");
-  setTimeout(()=>{$("#load-txt").textContent=t("approved")},1400);
-  setTimeout(()=>{render();show("dash")},2300);
-};
-$("#amt").addEventListener("input",e=>{const n=parseAmt();e.target.value=n?n.toLocaleString("id-ID"):""});
-$("#d-borrow").onclick=()=>{if(S.blocked){openLimit();return}show("borrow")};
-$("#confirm").onclick=()=>{
-  const a=parseAmt();if(!a)return;
-  if(S.blocked||S.limitMode||S.debt+a>S.limit){openLimit();return}
-  const before=S.debt;
-  loading("processing",1500,()=>{
-    $("#succ-amt").textContent=rp(a);show("success");
-    setTimeout(()=>{
-      S.debt=before+a;S.borrows++;S.dueTs=Date.now()+7*DAY;save();
-      shownDebt=before;render();$("#d-debt").textContent="- "+rp(before);
-      show("dash");setTimeout(()=>setDebt(S.debt,true),350);
-      setTimeout(()=>showReminder(7),2200);
-    },1800);
-  });
-};
-function openLimit(){
-  $("#warn").classList.remove("on");$("#m-limit").classList.add("on");
-  if(navigator.vibrate)navigator.vibrate([200,100,200]);
-  setTimeout(()=>{$("#warn").classList.add("on");if(navigator.vibrate)navigator.vibrate(500)},1600);
-}
-$("#lim-ok").onclick=()=>{
-  $("#m-limit").classList.remove("on");S.overdue=true;S.blocked=true;save();render();
-  const a=$("#app");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");
-};
-let lastDays=7;
-function showReminder(days){
-  lastDays=days;
-  const m=$("#r-main");
-  m.className="rmain"+(days<=0?" late2":days<=3?" warn2":"");
-  if(days>0)m.innerHTML=`${t("r_in")}<b>${days} ${t("r_days")}</b>`;
-  else if(days===0)m.innerHTML=`${t("r_today")}<b>${t("r_today2")}</b>`;
-  else m.innerHTML=`${t("r_late")}<b>${-days} ${t("r_days")}</b>`;
-  $("#r-date").textContent=fmtDate(Date.now()+days*DAY);
-  $("#r-total").textContent=rp(S.debt);
-  const c=$("#rcard");c.style.transform="";c.style.opacity="";
-  const r=$("#remind");r.classList.remove("on");void r.offsetWidth;r.classList.add("on");
-  if(navigator.vibrate)navigator.vibrate(days<=0?[300,100,300]:120);
-}
-function hideReminder(dx,dy){
-  const c=$("#rcard");c.style.transition="transform .25s,opacity .25s";
-  c.style.transform=`translate(${dx}px,${dy}px)`;c.style.opacity="0";
-  setTimeout(()=>{$("#remind").classList.remove("on");c.style.transition=""},250);
-}
-$("#r-ok").onclick=()=>hideReminder(0,-400);
-(function(){ // swipe to dismiss, like brushing off a notification
-  const c=$("#rcard");let sx=0,sy=0,drag=false;
-  c.addEventListener("pointerdown",e=>{if(e.target.id==="r-ok")return;drag=true;sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId)});
-  c.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx,dy=Math.min(e.clientY-sy,0);c.style.transform=`translate(${dx}px,${dy}px)`});
-  c.addEventListener("pointerup",e=>{if(!drag)return;drag=false;const dx=e.clientX-sx,dy=e.clientY-sy;
-    if(Math.abs(dx)>70)hideReminder(dx>0?500:-500,0);else if(dy<-50)hideReminder(0,-400);else c.style.transform=""});
-})();
 let toastT;
 function deny(){
-  const a=$("#app");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");
+  shakeApp();
   $("#toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("#toast").classList.remove("on"),900);
   if(navigator.vibrate)navigator.vibrate(150);
 }
 
-/* crew panel */
-let taps=[];
-$$(".logo").forEach(l=>l.addEventListener("click",()=>{
-  const n=Date.now();taps=taps.filter(x=>n-x<700);taps.push(n);
-  if(taps.length>=3){taps=[];$("#crew").classList.add("on")}
-}));
-document.addEventListener("keydown",e=>{if(e.key==="`")$("#crew").classList.toggle("on")});
-$("#crew-x").onclick=()=>$("#crew").classList.remove("on");
-$$("[data-jump]").forEach(b=>b.onclick=()=>{
-  const j=b.dataset.jump;$("#m-limit").classList.remove("on");
-  if(j==="limit"){show("borrow");openLimit()}
-  else{if(j==="locked")S.overdue=true;render();show(j)}
-  $("#crew").classList.remove("on");
-});
-$("#c-set").onclick=()=>{const v=parseInt($("#c-debt").value.replace(/\D/g,""))||0;S.debt=v;if(!S.borrows)S.borrows=1,S.dueTs=Date.now()+7*DAY;save();render()};
-$$("[data-add]").forEach(b=>b.onclick=()=>{S.debt+= +b.dataset.add;S.borrows++;S.dueTs=Date.now()+7*DAY;save();render()});
-$("#t-overdue").onclick=()=>{S.overdue=!S.overdue;save();render()};
-$("#t-limit").onclick=()=>{S.limitMode=!S.limitMode;save();render()};
-$$("[data-late]").forEach(b=>b.onclick=()=>{$("#crew").classList.remove("on");S.overdue=true;S.lateDays=+b.dataset.late;save();render();showOverdue(S.lateDays)});
-$$("[data-rem]").forEach(b=>b.onclick=()=>{$("#crew").classList.remove("on");showReminder(+b.dataset.rem)});
-$("#t-blocked").onclick=()=>{S.blocked=!S.blocked;save();render()};
-$("#c-setlimit").onclick=()=>{const v=parseInt($("#c-limit").value.replace(/\D/g,""))||0;if(v){S.limit=v;$("#c-limit").value="";save();render()}};
+/* ---- settings page ---- */
+let useReal=true;
+function openSettings(){
+  useReal=!S.today;
+  $("#set-today").value=todayISO();
+  $("#set-due").value=S.due||"";
+  $("#set-saved").classList.remove("on");
+  updateSetStatus();
+}
+function updateSetStatus(){
+  const td=$("#set-today").value||realToday(),du=$("#set-due").value;
+  const st=statusOf(daysLeftFor(td,du));
+  $("#set-status").textContent=st.txt;$("#set-status").className=st.cls;
+}
+$("#set-today").addEventListener("input",()=>{useReal=false;updateSetStatus()});
+$("#set-due").addEventListener("input",updateSetStatus);
+$("#set-real").onclick=()=>{useReal=true;$("#set-today").value=realToday();updateSetStatus()};
+$("#set-back").onclick=()=>show(prevScreen);
+$("#set-save").onclick=()=>{
+  S.today=useReal?"":($("#set-today").value||"");
+  S.due=$("#set-due").value||"";S.dueCustom=!!S.due;
+  save();render();updateSetStatus();
+  $("#set-saved").classList.add("on");
+  setTimeout(()=>show(prevScreen),900);
+};
+let logoutArm=null;
+$("#set-logout").onclick=()=>{
+  const b=$("#set-logout");
+  if(!logoutArm){b.textContent=t("set_logout2");b.classList.add("armed");
+    logoutArm=setTimeout(()=>{logoutArm=null;b.textContent=t("set_logout");b.classList.remove("armed")},3000);return}
+  clearTimeout(logoutArm);logoutArm=null;b.classList.remove("armed");resetAll();
+};
+
+/* ---- reset (keeps language + date settings) ---- */
+function freshState(){
+  return Object.assign({},DEF,{lang:S.lang,today:S.today,due:S.dueCustom?S.due:"",dueCustom:S.dueCustom,limit:S.limit});
+}
 function resetAll(){
-  S=Object.assign({},DEF,{lang:S.lang});save();
+  S=freshState();save();
   $$("#s-register input[type=text],#s-register input[type=tel]").forEach(i=>i.value="");
   $("#amt").value="500.000";
   ["#m-limit","#remind","#notif","#crew"].forEach(s=>$(s).classList.remove("on"));
   render();show("ad");
 }
+
+/* ---- crew panel ---- */
+let taps=[];
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".logo"))return;
+  const n=Date.now();taps=taps.filter(x=>n-x<700);taps.push(n);
+  if(taps.length>=3){taps=[];$("#crew").classList.add("on")}
+});
+document.addEventListener("keydown",e=>{if(e.key==="`")$("#crew").classList.toggle("on")});
+$("#crew-x").onclick=()=>$("#crew").classList.remove("on");
+$$("[data-jump]").forEach(b=>b.onclick=()=>{$("#m-limit").classList.remove("on");render();show(b.dataset.jump);$("#crew").classList.remove("on")});
+$("#p-remind").onclick=()=>{$("#crew").classList.remove("on");if(!S.due){S.due=addDays(todayISO(),7);save();render()}showReminder()};
+$("#p-notif").onclick=()=>{$("#crew").classList.remove("on");showOverdue(Math.max(lateDays(),1))};
+$("#p-limit").onclick=()=>{$("#crew").classList.remove("on");openLimit("late")};
+$("#c-set").onclick=()=>{const v=parseInt($("#c-debt").value.replace(/\D/g,""))||0;S.debt=v;if(!S.borrows)S.borrows=1;if(!S.due)S.due=addDays(todayISO(),7);save();render()};
+$$("[data-add]").forEach(b=>b.onclick=()=>{S.debt+= +b.dataset.add;S.borrows++;if(!S.due)S.due=addDays(todayISO(),7);save();render()});
+$("#t-blocked").onclick=()=>{S.blocked=!S.blocked;save();render()};
+$("#c-setlimit").onclick=()=>{const v=parseInt($("#c-limit").value.replace(/\D/g,""))||0;if(v){S.limit=v;$("#c-limit").value="";save();render()}};
 let armT=null;
 $("#c-reset").onclick=()=>{
   const b=$("#c-reset");
-  if(!armT){ // first tap only arms it
-    b.textContent="⚠️ Tap AGAIN to confirm reset";b.style.background="#f50";
-    armT=setTimeout(()=>{armT=null;b.textContent="↺ Reset everything (for a new take)";b.style.background="#a00"},3000);
-    return;
-  }
+  if(!armT){b.textContent="⚠️ Tap AGAIN to confirm reset";b.style.background="#f50";
+    armT=setTimeout(()=>{armT=null;b.textContent="↺ Reset everything (for a new take)";b.style.background="#a00"},3000);return}
   clearTimeout(armT);armT=null;b.textContent="↺ Reset everything (for a new take)";b.style.background="#a00";
   resetAll();
 };
 
-// backup: open the link with ?reset to start clean
-if(/[?&]reset\b/.test(location.search)){
-  S=Object.assign({},DEF,{lang:S.lang});save();
-  history.replaceState(null,"",location.pathname);
-}
-render();show(S.screen==="loading"||S.screen==="success"?"dash":S.screen);
+/* ---- start-up ---- */
+const q=location.search;
+if(/[?&]reset\b/.test(q)){S=freshState();save()}
+let start=S.screen==="loading"||S.screen==="success"?"dash":S.screen;
+// arriving from the ad on the "Cuan Harian" blog → go straight to sign-up (or dashboard if already signed up)
+if(/[?&]from=ad\b/.test(q))start=S.borrows||S.name?"dash":"register";
+if(/[?&](reset|from)\b/.test(q))history.replaceState(null,"",location.pathname);
+render();show(start);
 </script>
 </body>
 </html>
