@@ -412,7 +412,7 @@ locked_h:"ACCOUNT FROZEN",locked_sub:"Pay off your full balance immediately.",lo
 };
 const CHIPS=[500000,1000000,5000000,25000000,50000000,100000000];
 const CUTOFF=7; // days past the deadline when borrowing stops
-const DEF={lang:"id",name:"",debt:0,borrows:0,blocked:false,limit:150000000,screen:"ad",today:"",due:"",dueCustom:false};
+const DEF={lang:"id",name:"",debt:0,borrows:0,blocked:false,limit:150000000,screen:"ad",today:"",due:"",dueCustom:false,rLast:-1};
 let S=Object.assign({},DEF);
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("dd-state")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("dd-state",JSON.stringify(S))}catch(e){}};
@@ -524,7 +524,7 @@ $("#confirm").onclick=()=>{
       if(!S.due)S.due=addDays(todayISO(),7); // first loan starts the 7-day clock
       save();shownDebt=before;render();$("#d-debt").textContent=before?"- "+rp(before):rp(0);
       skipNotif=true;show("dash");setTimeout(()=>setDebt(S.debt,true),350);
-      setTimeout(showReminder,2200);
+      setTimeout(()=>showReminder(true),2200);
     },1800);
   },1500);
 };
@@ -541,14 +541,53 @@ function openLimit(mode){
 $("#lim-ok").onclick=()=>{$("#m-limit").classList.remove("on");render();shakeApp()};
 
 /* ---- after-borrow reminder: gets more aggressive as the deadline nears ---- */
-function showReminder(){
+/* Escalation ladder: every new loan moves at least one step up, and the date sets a minimum step. [style level, title, subtitle, button] */
+const LADDER={
+id:[
+[1,"⏰ Pengingat Pembayaran","Bayar tepat waktu ya Kak! 😊","OKE 👍"],
+[1,"📅 Jangan Lupa Ya!","Tagihan kamu bertambah. Pastikan saldo cukup sebelum jatuh tempo.","OKE"],
+[2,"⚠️ Pinjaman Kamu Menumpuk","Ini sudah pinjaman ke-{n}. Kami pantau terus akun kamu.","MENGERTI"],
+[2,"⚠️ Segera Bayar!","Keterlambatan dikenakan denda 5%/hari. Jangan main-main.","MENGERTI"],
+[3,"🚨 Perhatian!","Kamu terus meminjam tanpa membayar. Akun kamu sudah DITANDAI.","SAYA PAHAM"],
+[3,"🚨 Data Kamu Kami Simpan","Foto KTP, selfie, dan kontak darurat kamu ada di sistem kami.","SAYA PAHAM"],
+[4,"🚨 KAMI MENGAWASI","Kami bisa menghubungi keluarga dan teman kamu kapan saja.","SAYA AKAN BAYAR"],
+[4,"📵 SEMUA KONTAK KAMU","Seluruh kontak di HP kamu sudah kami akses. Mereka akan tahu soal utang kamu.","SAYA AKAN BAYAR"],
+[5,"⛔ PERINGATAN TERAKHIR","Bayar sekarang atau akan ada KONSEKUENSI.","SAYA AKAN BAYAR"],
+[5,"⛔ KAMI TAHU ALAMAT KAMU","Alamat kamu sudah dikirim ke tim lapangan kami.","BAYAR SEKARANG"],
+[5,"☠️ JANGAN COBA KABUR","Ke mana pun kamu pergi, kami akan menemukan kamu.","BAYAR SEKARANG"],
+[5,"☠️ WAKTU KAMU HABIS","Kami sudah dalam perjalanan.","..."]],
+en:[
+[1,"⏰ Payment Reminder","Please pay on time! 😊","OK 👍"],
+[1,"📅 Don't Forget!","Your bill has grown. Make sure you have enough before the due date.","OK"],
+[2,"⚠️ Your Loans Are Piling Up","This is already loan #{n}. We are watching your account.","GOT IT"],
+[2,"⚠️ Pay Soon!","Late payments are charged 5%/day. Don't play games with us.","GOT IT"],
+[3,"🚨 Attention!","You keep borrowing without paying. Your account has been FLAGGED.","I UNDERSTAND"],
+[3,"🚨 We Have Your Data","Your ID photo, selfie and emergency contacts are in our system.","I UNDERSTAND"],
+[4,"🚨 WE ARE WATCHING","We can contact your family and friends at any time.","I WILL PAY"],
+[4,"📵 ALL YOUR CONTACTS","We have accessed every contact on your phone. They will know about your debt.","I WILL PAY"],
+[5,"⛔ FINAL WARNING","Pay now or there will be CONSEQUENCES.","I WILL PAY"],
+[5,"⛔ WE KNOW YOUR ADDRESS","Your address has been sent to our field team.","PAY NOW"],
+[5,"☠️ DON'T TRY TO RUN","Wherever you go, we will find you.","PAY NOW"],
+[5,"☠️ YOUR TIME IS UP","We are already on our way.","..."]]};
+const DATE_FLOOR={1:0,2:3,3:4,4:6,5:8};
+
+/* after-borrow reminder: harsher with every loan, and never softer than the date allows */
+function showReminder(advance){
   const dl=daysLeft();if(dl===null)return;
-  const lvl=dl>=4?1:dl>=1?2:dl===0?3:dl>=-2?4:5,d=Math.abs(dl);
+  const dlvl=dl>=4?1:dl>=1?2:dl===0?3:dl>=-2?4:5,d=Math.abs(dl);
+  const L=LADDER[S.lang],N=L.length;
+  let i=Math.max(DATE_FLOOR[dlvl],S.borrows-1);
+  if(advance){
+    if(S.rLast>=0&&i<=S.rLast)i=S.rLast+1;
+    if(i>=N)i=N-3+((i-N)%3); // past the top: rotate the last 3 so the text still changes
+    S.rLast=i;save();
+  }else i=Math.min(Math.max(i,S.rLast),N-1);
+  const [sl,ti,sub,btn]=L[i],lvl=Math.max(sl,dlvl);
   $("#rcard").className="rcard l"+lvl;
-  $("#r-title").textContent=t("r"+lvl+"_t");
-  $("#r-main").innerHTML=tf("r"+lvl+"_m",d);
-  $("#r-sub").textContent=t("r"+lvl+"_s");
-  $("#r-ok").textContent=t("r"+lvl+"_b");$("#r-ok").className="big-btn l"+lvl;
+  $("#r-title").textContent=ti;
+  $("#r-main").innerHTML=tf("r"+dlvl+"_m",d);
+  $("#r-sub").textContent=sub.replace("{n}",S.borrows);
+  $("#r-ok").textContent=btn;$("#r-ok").className="big-btn l"+lvl;
   $("#r-date").textContent=fmtDate(S.due);
   $("#r-total").textContent=rp(S.debt);
   const c=$("#rcard");c.style.transform="";c.style.opacity="";
